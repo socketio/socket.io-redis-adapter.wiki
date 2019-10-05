@@ -25,11 +25,9 @@ When they log in across multiple devices with different IP addresses, all device
     var sess = socket.request.session
     socket.use((packet, next) => {
       if(!socket.rooms[sess.id]) {
-        socket.join(sess.id, () => {
-          websocket.of('/').adapter.remoteJoin(socket.id, sess.id, err => {
-            delete socket.rooms[socket.id]
-            next()
-          })
+        websocket.of('/').adapter.remoteJoin(socket.id, sess.id, err => {
+          delete socket.rooms[socket.id]
+          next()
         })
       }
     })  
